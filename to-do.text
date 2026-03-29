@@ -1,0 +1,120 @@
+User Input
+   ↓
+Script Generator (Gemini)
+   ↓
+Scene Splitter
+   ↓
+Keyword Extractor
+   ↓
+Image Fetcher (Pexels)
+   ↓
+Voice Generator (gTTS)
+   ↓
+Video Generator (MoviePy)
+   ↓
+Final Output
+
+🔥 DAY-WISE PLAN + WHY + HOW
+🟢 DAY 1 — Script Generator (Brain)
+🎯 What:
+
+Generate structured script (Scene 1, Scene 2…)
+
+❓ Why:
+Everything depends on this
+Bad script = bad video
+This is your AI core
+⚙️ How:
+Use Gemini API
+Strong prompt (we already designed)
+Output = structured scenes
+🟢 DAY 2 — Scene Processing
+🎯 What:
+
+Convert script → list of scenes
+
+❓ Why:
+
+AI gives text, but your system needs:
+👉 structured data
+
+Example:
+
+[
+ "Hook...",
+ "Problem...",
+ "Solution..."
+]
+⚙️ How:
+Split using "Scene 1:", "Scene 2:"
+Clean text
+🟢 DAY 3 — Keyword Extraction
+🎯 What:
+
+Convert scene → search keyword
+
+Example:
+
+"Discipline is hard..." → "discipline success"
+❓ Why:
+
+Pexels doesn’t understand sentences
+It needs keywords
+
+⚙️ How:
+Basic: pick important words
+OR use Gemini again (better)
+🟢 DAY 4 — Image Fetching
+🎯 What:
+
+Get image per scene
+
+❓ Why:
+
+Visuals = video quality
+
+⚙️ How:
+Use Pexels API
+Search using keyword
+Download image
+🟢 DAY 5 — Voice Generation
+🎯 What:
+
+Convert full script → audio
+
+❓ Why:
+
+Audio drives video timing
+
+⚙️ How:
+Use gTTS
+Save .mp3
+🟢 DAY 6 — Video Assembly
+🎯 What:
+
+Combine:
+
+images
+audio
+❓ Why:
+
+Final product
+
+⚙️ How:
+Use MoviePy
+Each image = few seconds
+Add audio
+🟢 DAY 7 — Flask App
+🎯 What:
+
+Make it usable
+
+❓ Why:
+
+Projects ≠ scripts
+Projects = usable systems
+
+⚙️ How:
+Input box
+Button
+Show video

@@ -1,0 +1,6 @@
+flask
+moviepy
+gtts
+requests
+python-dotenv
+moviepy.editor
