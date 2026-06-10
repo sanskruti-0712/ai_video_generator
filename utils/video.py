@@ -84,7 +84,7 @@ def create_video(scene_data, audio_path):
     output_filename = f"output_{uuid.uuid4().hex}.mp4"
     output_path = f"static/videos/{output_filename}"
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    video.write_videofile(output_path, fps=24, audio_codec="aac", ffmpeg_params=["-pix_fmt", "yuv420p"])
+    video.write_videofile(output_path, fps=24, audio_codec="aac", ffmpeg_params=["-pix_fmt", "yuv420p", "-movflags", "+faststart"])
     
     video.close()
     audio.close()

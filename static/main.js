@@ -66,6 +66,7 @@ document.getElementById('generate-form').addEventListener('submit', async (e) =>
                 
                 // Set video source
                 resultVideo.src = e.data;
+                resultVideo.load();
                 downloadBtn.href = e.data;
                 
                 // Reset button
@@ -96,5 +97,17 @@ document.getElementById('generate-form').addEventListener('submit', async (e) =>
         generateBtn.disabled = false;
         generateBtn.querySelector('span').innerText = 'Generate Video';
         btnLoader.style.display = 'none';
+    }
+});
+
+// Fullscreen video player support
+document.getElementById('fullscreen-btn').addEventListener('click', () => {
+    const video = document.getElementById('result-video');
+    if (video.requestFullscreen) {
+        video.requestFullscreen();
+    } else if (video.webkitRequestFullscreen) {
+        video.webkitRequestFullscreen(); // Safari support
+    } else if (video.msRequestFullscreen) {
+        video.msRequestFullscreen(); // IE/Edge support
     }
 });

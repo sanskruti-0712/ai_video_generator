@@ -3,4 +3,4 @@ moviepy
 gtts
 requests
 python-dotenv
-moviepy.editor
+edge-tts

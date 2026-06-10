@@ -1,14 +1,6 @@
-import os
-import requests
-from dotenv import load_dotenv
-
-load_dotenv()
-
-API_KEY = os.getenv("GEMINI_API_KEY")
+from utils.gemini import call_gemini
 
 def generate_script(topic):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={API_KEY}"
-
     prompt = f"""
 You are generating structured data for an AI video system.
 
@@ -45,29 +37,9 @@ STRICT RULES:
 - Each Text must be clean spoken sentence
 - Follow format EXACTLY
 """
-    data = {
-        "contents": [
-            {
-                "parts": [
-                    {"text": prompt}
-                ]
-            }
-        ]
-    }
-
-    # 🔥 API CALL
-    response = requests.post(url, json=data)
-
-    print("STATUS CODE:", response.status_code)
-    print("RESPONSE TEXT:", response.text)
-
-    result = response.json()
-
-    # ✅ ADD YOUR BLOCK HERE
-    if "candidates" in result:
-        text = result["candidates"][0]["content"]["parts"][0]["text"]
-        return text
+    result = call_gemini(prompt)
+    if result:
+        return result
     else:
-        print("FULL ERROR:", result)
         return "Error generating script"
     
