@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Generator - Studio</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>AI Video <span>Studio</span></h1>
+            <p>Generate professional, subtitled videos in seconds.</p>
+        </header>
+
+        <main class="glass-panel">
+            <form id="generate-form">
+                <div class="input-group">
+                    <label for="topic">What should the video be about?</label>
+                    <input type="text" id="topic" name="topic" placeholder="e.g. Why discipline beats motivation" required autocomplete="off">
+                </div>
+                <button type="submit" id="generate-btn">
+                    <span>Generate Video</span>
+                    <div class="loader-spinner" id="btn-loader" style="display: none;"></div>
+                </button>
+            </form>
+
+            <div id="progress-container" class="hidden">
+                <div class="progress-header">
+                    <h3>Generating...</h3>
+                    <span id="progress-status">Starting...</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <ul id="log-list"></ul>
+            </div>
+
+            <div id="result-container" class="hidden">
+                <h3>Your Video is Ready! 🎉</h3>
+                <video id="result-video" controls playsinline style="width: 100%; border-radius: 16px; margin-top: 1rem;">
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <a id="download-btn" href="" download class="secondary-btn">Download Video</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>
